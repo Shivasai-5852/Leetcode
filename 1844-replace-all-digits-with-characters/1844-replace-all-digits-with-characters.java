@@ -1,19 +1,11 @@
 class Solution {
     public String replaceDigits(String s) {
-        char[] c = s.toCharArray();
-        for(int i = 0; i < s.length(); i++)
-        {
-            if(Character.isDigit(c[i]))
-            {
-                int j = c[i] - '0';
-                c[i] = (char)(c[i - 1] + j);
+        char[] t = s.toCharArray();
+        for (int i = 0; i < t.length; i++) {
+            if (t[i] < 65) {
+                t[i] = (char) (t[i - 1] + t[i] - 48);
             }
         }
-        String temp = "";
-        for(int i = 0; i < s.length(); i++)
-        {
-            temp += String.valueOf(c[i]);
-        }
-        return temp;
+        return new String(t);
     }
 }
